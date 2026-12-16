@@ -46,10 +46,9 @@ a:focus-visible { outline: 3px solid #1a1440; outline-offset: 2px; }
 .facts { margin-top: 10px; font-size: 14px; }
 .facts b, .name, .grid b { color: #1a1614; }
 .name { margin-top: 10px; font-weight: 700; }
-.steps { margin-top: 10px; padding-left: 20px; font-size: 14px; }
-.steps li { margin-top: 5px; }
 .mark { position: absolute; right: 22px; bottom: 14px; height: 24px; }
-a.card::after { content: "Open kaart"; position: absolute; left: 24px; bottom: 16px; font: 600 12px/1.3 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1a1614; }
+a.card::after { content: "Open Google Maps"; position: absolute; left: 24px; bottom: 16px; font: 600 12px/1.3 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1a1614; }
+a.plan-card::after { content: "Bekijk route"; }
 a.airbnb::after { content: "Open Airbnb"; }
 .pick { font-size: 30px; line-height: 1.1; }
 .map { display: block; width: calc(100% + 48px); margin: 14px -24px; background: #e6e3cc; }
@@ -57,7 +56,7 @@ a.airbnb::after { content: "Open Airbnb"; }
 .legend { list-style: none; counter-reset: n; padding: 0; font-size: 14px; }
 .legend li { counter-increment: n; position: relative; padding-left: 32px; margin-top: 10px; }
 .legend li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; line-height: 23px; text-align: center; }
-.legend b { color: #1a1614; }
+.legend a { color: #1a1614; font-weight: 700; }
 .osm { position: absolute; left: 24px; bottom: 16px; font-size: 11px; }
 .mini { display: block; margin: 14px 20px 0; padding: 12px 16px; background: #f7f3ea; border: 1px solid #b9b2a4; border-left: 8px solid #0e7490; color: inherit; text-decoration: none; font-size: 13px; }
 .mini b { color: #1a1614; font-size: 14px; }
@@ -79,6 +78,21 @@ a.airbnb::after { content: "Open Airbnb"; }
 .stub::before { left: -11px; } .stub::after { right: -11px; }
 .stub .display { font-size: 22px; line-height: 1.1; }
 .stub p + p { font-size: 13px; margin-top: 3px; }
+/* An itinerary opens over the page by its address (#devils-dyke), so the back gesture closes it. */
+[id^=kaart-] { scroll-margin: 70px 20px; }
+html:has(.sheet:target) { overflow: hidden; }
+.sheet { display: none; position: fixed; inset: 0; z-index: 1; max-width: 430px; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain; background: #f7f3ea; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.sheet:target { display: block; }
+.close { position: sticky; top: 0; display: block; padding: calc(14px + env(safe-area-inset-top)) 24px 14px; background: #f7f3ea; color: #1a1614; font-weight: 700; text-decoration: none; }
+.sheet .head { margin: 0; color: #fff; }
+.sheet h2 { color: #fff; padding: 0; font-size: 40px; }
+.plan { list-style: none; padding: 8px 24px 0; }
+.plan li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 18px 0; border-bottom: 2px dashed #b9b2a4; }
+.plan li:last-child { border: 0; }
+.plan b { color: #1a1614; }
+.plan p { font-size: 14px; margin-top: 3px; }
+.time { font: 400 20px/1.15 Anton, Impact, sans-serif; color: #1a1440; }
+.btn { display: inline-block; margin-top: 10px; padding: 12px 14px; background: var(--c); color: #fff; text-decoration: none; font: 600 12px/1.3 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -86,7 +100,7 @@ a.airbnb::after { content: "Open Airbnb"; }
 <main>
 
 <section><h2>Vrijdag 18</h2>
-<a class="mini" href="https://maps.apple.com/?q=Station+Diemen+Zuid"><b>Mariek: trein naar Schiphol</b>
+<a class="mini" id="kaart-mariek" href="#mariek"><b>Mariek: trein naar Schiphol</b>
   <span class="stops"><span><b>16:10</b>Kantoor</span><span><b>16:30</b>Diemen Zuid</span><span><b>16:46</b>Schiphol</span></span>
   <span>Kwartier lopen, dan spoor 2. Gemist? Dan die van 16:47.</span></a>
 <ul class="row">
@@ -97,7 +111,7 @@ a.airbnb::after { content: "Open Airbnb"; }
   <div class="stub"><p class="display">Brighton</p><p>Barcodes: easyJet-app of Wallet</p></div><img class="mark" src="bomb-5.svg" alt=""></div></li>
 </ul>
 <ul class="row">
-<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Gatwick+Airport+Station"><div class="block"><h3>Trein naar<br>Brighton</h3></div>
+<li id="kaart-naar-brighton"><a class="card plan-card" style="--c:#d94f00" href="#naar-brighton"><div class="block"><h3>Trein naar<br>Brighton</h3></div>
   <p>In één keer van Gatwick naar zee.</p><p class="facts"><b>Gatwick Airport → Brighton</b><br>Ongeveer 30 minuten. Het station zit in de South Terminal, wij landen op North: eerst de gratis shuttle.</p><p class="name">— Rond 21:00 in Brighton</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
 <li><a class="card airbnb" style="--c:#c026d3" href="https://www.airbnb.nl/trips"><div class="block"><h3>Ons<br>huisje</h3></div>
   <p>Midden in het centrum, met de zee om de hoek.</p><p class="facts"><b>Vrijdag inchecken na 16:00</b><br><b>Maandag uitchecken vóór 10:00</b><br>Het adres en hoe we aan de sleutel komen staan in de Airbnb-app.</p><p class="name">— Geboekt door Mariek</p><img class="mark" src="bomb-3.svg" alt=""></a></li>
@@ -105,39 +119,39 @@ a.airbnb::after { content: "Open Airbnb"; }
 
 <section><h2>Zaterdag 19</h2><p class="sub">In de stad, want er is een busstaking.</p>
 <ul class="row">
-<li><a class="card" style="--c:#b45309" href="https://maps.apple.com/?q=Munchies+Cat+Cafe%2C+19+Market+Street%2C+Brighton"><div class="block"><h3>Munchies<br>Cat Cafe</h3></div>
+<li><a class="card" style="--c:#b45309" href="https://www.google.com/maps/search/?api=1&amp;query=Munchies+Cat+Cafe%2C+19+Market+Street%2C+Brighton"><div class="block"><h3>Munchies<br>Cat Cafe</h3></div>
   <p>Het plan voor zaterdag: koffie met katten, midden in The Lanes.</p><p class="facts"><b>Zaterdag 10:00–22:30 · 19 Market Street</b><br>Ze rekenen waarschijnlijk entree per bezoek. Vooraf even een plekje reserveren: 01273 227784.</p><p class="name">— Eerste keus</p><img class="mark" src="bomb-8.svg" alt=""></a></li>
-<li><a class="card" style="--c:#15803d" href="https://maps.apple.com/?q=Royal+Pavilion+Brighton"><div class="block"><h3>Royal<br>Pavilion</h3></div>
+<li><a class="card" style="--c:#15803d" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Pavilion+Brighton"><div class="block"><h3>Royal<br>Pavilion</h3></div>
   <p>Het paleis aan zee van koning George IV, nu met de wintertentoonstelling A Fairy Tale of Frost and Fire.</p><p class="facts"><b>Paleis · Pavilion Gardens</b><br>Openingstijden nog even checken</p><p class="name">— City centre</p><img class="mark" src="bomb-7.svg" alt=""></a></li>
-<li><a class="card" style="--c:#1d4ed8" href="https://maps.apple.com/?q=Brighton+Palace+Pier"><div class="block"><h3>The<br>Pier</h3></div>
+<li><a class="card" style="--c:#1d4ed8" href="https://www.google.com/maps/search/?api=1&amp;query=Brighton+Palace+Pier"><div class="block"><h3>The<br>Pier</h3></div>
   <p>Brighton Palace Pier als het licht weggaat.</p><p class="facts"><b>Zonsondergang 15:55</b><br>Zorgen dat we er om 15:30 zijn</p><p class="name">— Seafront</p><img class="mark" src="bomb-5.svg" alt=""></a></li>
-<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=The+Druid%27s+Head%2C+Brighton+Place%2C+Brighton"><div class="block"><h3>Ghost<br>Walk</h3></div>
+<li><a class="card" style="--c:#7b2cbf" href="https://www.google.com/maps/search/?api=1&amp;query=The+Druid%27s+Head%2C+Brighton+Place%2C+Brighton"><div class="block"><h3>Ghost<br>Walk</h3></div>
   <p>Spoken in The Lanes, verteld door een heer in Victoriaans kostuum. Idee van Mariek.</p><p class="facts"><b>19:30 · Druid's Head, Brighton Place</b><br>Ongeveer 75 minuten. £12 per persoon, contant of met pin. Reserveren hoeft niet.<br><b>Waarschijnlijk de laatste van dit jaar:</b> vooraf even bellen, 01273 328297.</p><p class="name">— The Lanes</p><img class="mark" src="bomb-4.svg" alt=""></a></li>
 </ul></section>
 
 <section><h2>Winkelen</h2><p class="sub">Ook zaterdag. North Laine en The Lanes, alles op loopafstand.</p>
 <ul class="row">
-<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Jump+the+Gun%2C+36+Gardner+Street%2C+Brighton"><div class="block"><h3>Jump<br>the Gun</h3></div>
+<li><a class="card" style="--c:#d94f00" href="https://www.google.com/maps/search/?api=1&amp;query=Jump+the+Gun%2C+36+Gardner+Street%2C+Brighton"><div class="block"><h3>Jump<br>the Gun</h3></div>
   <p>Mod-style menswear and accessories. New 1960s-style clothing, made in the UK or Europe. Stefans favoriet.</p><p class="facts"><b>Mod menswear · 36 Gardner Street</b><br>Mon–Fri 10:30–17:30 · Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
-<li><a class="card" style="--c:#e63946" href="https://maps.apple.com/?q=Snoopers+Paradise%2C+7%E2%80%938+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Snoopers<br>Paradise</h3></div>
+<li><a class="card" style="--c:#e63946" href="https://www.google.com/maps/search/?api=1&amp;query=Snoopers+Paradise%2C+7%E2%80%938+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Snoopers<br>Paradise</h3></div>
   <p>Indoor flea market with over 70 traders. Everything from teaspoons to top hats.</p><p class="facts"><b>Flea market · 7–8 Kensington Gardens</b><br>Mon–Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><img class="mark" src="bomb-1.svg" alt=""></a></li>
-<li><a class="card" style="--c:#c026d3" href="https://maps.apple.com/?q=Resident+Music%2C+27%E2%80%9328+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Resident<br>Music</h3></div>
+<li><a class="card" style="--c:#c026d3" href="https://www.google.com/maps/search/?api=1&amp;query=Resident+Music%2C+27%E2%80%9328+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Resident<br>Music</h3></div>
   <p>Independent record shop since 2004. Vinyl, CDs, music books and merch.</p><p class="facts"><b>Record shop · 27–28 Kensington Gardens</b><br>Every day 9:30–18</p><p class="name">— North Laine</p><img class="mark" src="bomb-3.svg" alt=""></a></li>
-<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=Photomatic%2C+22+Gardner+Street%2C+Brighton"><div class="block"><h3>Photo-<br>matic</h3></div>
+<li><a class="card" style="--c:#7b2cbf" href="https://www.google.com/maps/search/?api=1&amp;query=Photomatic%2C+22+Gardner+Street%2C+Brighton"><div class="block"><h3>Photo-<br>matic</h3></div>
   <p>Retro-style photobooth. Portraits in colour and black and white. Wij tweeën, vier foto's.</p><p class="facts"><b>Photobooth · 22 Gardner Street</b><br>Sun–Fri 12–17 · Sat 11–17</p><p class="name">— North Laine</p><img class="mark" src="bomb-4.svg" alt=""></a></li>
-<li><a class="card" style="--c:#1d4ed8" href="https://maps.apple.com/?q=The+Fudge+Patch%2C+42+Bond+Street%2C+Brighton"><div class="block"><h3>The Fudge<br>Patch</h3></div>
+<li><a class="card" style="--c:#1d4ed8" href="https://www.google.com/maps/search/?api=1&amp;query=The+Fudge+Patch%2C+42+Bond+Street%2C+Brighton"><div class="block"><h3>The Fudge<br>Patch</h3></div>
   <p>Handmade traditional slab fudge, made with hemp milk. Chocolate Orange, for a start.</p><p class="facts"><b>Fudge · 42 Bond Street</b><br>Opening hours not listed</p><p class="name">— North Laine</p><img class="mark" src="bomb-5.svg" alt=""></a></li>
-<li><a class="card" style="--c:#0e7490" href="https://maps.apple.com/?q=Odd+Balls%2C+24+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Odd<br>Balls</h3></div>
+<li><a class="card" style="--c:#0e7490" href="https://www.google.com/maps/search/?api=1&amp;query=Odd+Balls%2C+24+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Odd<br>Balls</h3></div>
   <p>England's first juggling shop, since 1984. Juggling and circus equipment.</p><p class="facts"><b>Juggling shop · 24 Kensington Gardens</b><br>Mon–Fri 10–18 · Sat 9:30–18 · Sun 11–17</p><p class="name">— North Laine</p><img class="mark" src="bomb-6.svg" alt=""></a></li>
-<li><a class="card" style="--c:#15803d" href="https://maps.apple.com/?q=Dead+Wax+Social%2C+18A+Bond+Street%2C+Brighton"><div class="block"><h3>Dead Wax<br>Social</h3></div>
+<li><a class="card" style="--c:#15803d" href="https://www.google.com/maps/search/?api=1&amp;query=Dead+Wax+Social%2C+18A+Bond+Street%2C+Brighton"><div class="block"><h3>Dead Wax<br>Social</h3></div>
   <p>Vinyl, CDJs and live performances, built around vinyl culture and hi-fi sound.</p><p class="facts"><b>Vinyl bar · 18A Bond Street</b><br>Mon–Thu 16–02 · Fri–Sat 12–03 · Sun 12–02</p><p class="name">— North Laine</p><img class="mark" src="bomb-7.svg" alt=""></a></li>
-<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Kenny%27s+Rock+%26amp%3B+Soul+Cafe%2C+1a+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Kenny's Rock<br>&amp; Soul Cafe</h3></div>
+<li><a class="card" style="--c:#d94f00" href="https://www.google.com/maps/search/?api=1&amp;query=Kenny%27s+Rock+%26amp%3B+Soul+Cafe%2C+1a+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Kenny's Rock<br>&amp; Soul Cafe</h3></div>
   <p>A café with food, music and a balcony overlooking Kensington Gardens.</p><p class="facts"><b>Café · 1a Kensington Gardens</b><br>Every day 9–16:30</p><p class="name">— North Laine</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
-<li><a class="card" style="--c:#e63946" href="https://maps.apple.com/?q=Two+Feathers%2C+11+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Two<br>Feathers</h3></div>
+<li><a class="card" style="--c:#e63946" href="https://www.google.com/maps/search/?api=1&amp;query=Two+Feathers%2C+11+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Two<br>Feathers</h3></div>
   <p>Genuine Native American goods: jewellery, Kachina dolls, books and clothing.</p><p class="facts"><b>Native American goods · 11 Kensington Gardens</b><br>Mon–Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><img class="mark" src="bomb-1.svg" alt=""></a></li>
-<li><a class="card" style="--c:#c026d3" href="https://maps.apple.com/?q=Pen+to+Paper%2C+4+Sydney+Street%2C+Brighton"><div class="block"><h3>Pen to<br>Paper</h3></div>
+<li><a class="card" style="--c:#c026d3" href="https://www.google.com/maps/search/?api=1&amp;query=Pen+to+Paper%2C+4+Sydney+Street%2C+Brighton"><div class="block"><h3>Pen to<br>Paper</h3></div>
   <p>Independent stationery shop. Pens, pencils, papers, ink, gifts and giftwrap.</p><p class="facts"><b>Stationery · 4 Sydney Street</b><br>Every day 10–18</p><p class="name">— North Laine</p><img class="mark" src="bomb-3.svg" alt=""></a></li>
-<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=The+Lanes+Armoury%2C+26+Meeting+House+Lane%2C+Brighton"><div class="block"><h3>The Lanes<br>Armoury</h3></div>
+<li><a class="card" style="--c:#7b2cbf" href="https://www.google.com/maps/search/?api=1&amp;query=The+Lanes+Armoury%2C+26+Meeting+House+Lane%2C+Brighton"><div class="block"><h3>The Lanes<br>Armoury</h3></div>
   <p>Arms, armour and militaria from pre-Christian times to today, and history books.</p><p class="facts"><b>Arms &amp; armour · 26 Meeting House Lane</b><br>Mon–Sat 10:30–17:15</p><p class="name">— The Lanes</p><img class="mark" src="bomb-4.svg" alt=""></a></li>
 </ul></section>
 
@@ -148,15 +162,15 @@ a.airbnb::after { content: "Open Airbnb"; }
   <ellipse cx="31" cy="25" rx="9" ry="6" fill="none" stroke="#b45309" stroke-width="4"/><path d="M261.9 129.2L262.9 136.9L266.1 149.2L267.5 149.7L269.0 150.3L270.4 150.9L271.8 151.7L273.4 152.4L274.5 153.4L276.0 153.7L277.5 154.3L278.7 155.2L280.3 155.3L281.7 155.9L283.2 156.3L284.5 157.0L286.0 157.7L287.3 158.5L288.5 159.4L289.8 160.3L291.1 161.2" fill="none" stroke="#0e7490" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M107.2 93.1L108.7 93.6L110.1 94.2L111.6 94.7L113.0 95.4L114.5 96.2L115.9 96.7L117.3 97.4L118.7 98.0L120.1 98.7L121.5 99.4L122.9 99.9L124.4 100.5L125.8 101.2L127.1 102.0" fill="none" stroke="#e63946" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="77" cy="83" r="5" fill="#1a1440"/><text x="89" y="73" text-anchor="middle" class="n">Brighton</text>
   <circle cx="56" cy="25" r="10" fill="#b45309"/><text x="56" y="29" text-anchor="middle" fill="#fff" class="n">1</text><circle cx="281" cy="132" r="10" fill="#0e7490"/><text x="281" y="137" text-anchor="middle" fill="#fff" class="n">2</text><circle cx="116" cy="116" r="10" fill="#e63946"/><text x="116" y="121" text-anchor="middle" fill="#fff" class="n">3</text></svg>
-  <ol class="legend"><li style="--c:#b45309"><b>Devil's Dyke</b><br>Heuvels. 1,5 tot 2 uur, bus om 10:14</li><li style="--c:#0e7490"><b>Seven Sisters</b><br>Witte kliffen. 2 tot 3 uur, bus om 09:15</li><li style="--c:#e63946"><b>Undercliff Walk</b><br>Langs zee. Een uurtje, vertrek wanneer je wilt</li></ol>
+  <ol class="legend"><li style="--c:#b45309"><a href="#devils-dyke">Devil's Dyke</a><br>Heuvels. 1,5 tot 2 uur, bus om 10:14</li><li style="--c:#0e7490"><a href="#seven-sisters">Seven Sisters</a><br>Witte kliffen. 2 tot 3 uur, bus om 09:21</li><li style="--c:#e63946"><a href="#undercliff">Undercliff Walk</a><br>Langs zee. Een uurtje, vertrek wanneer je wilt</li></ol>
   <p class="osm">Kaart © OpenStreetMap</p><img class="mark" src="bomb-5.svg" alt=""></div></li>
-<li><a class="card walk" style="--c:#b45309" href="https://maps.apple.com/?q=Devil%27s+Dyke%2C+Brighton"><div class="block"><h3>1. Devil's<br>Dyke</h3></div>
-  <p>“Wandelen kan ook zelfs.” Het diepste droge dal van de South Downs, met uitzicht tot aan zee.</p><p class="facts"><b>Rondje van 4 tot 6 km · 1,5 tot 2 uur</b></p><ol class="steps"><li><b>10:14</b> bus 77 vanaf Churchill Square, halte C3</li><li>Rondje vanaf de pub, bovenaan bij de bushalte</li><li>Lunch in de pub</li><li><b>13:15</b> bus 77 terug. De volgende gaat om 14:40 en is krap voor de sauna.</li></ol><p class="name">— Gevonden door Mariek</p><img class="mark" src="bomb-8.svg" alt=""></a></li>
-<li><a class="card walk" style="--c:#0e7490" href="https://maps.apple.com/?q=Seven+Sisters+Country+Park%2C+Exceat"><div class="block"><h3>2. Seven<br>Sisters</h3></div>
-  <p>De witte kliffen. Van Exceat over de toppen naar Birling Gap.</p><p class="facts"><b>5,6 km · 2 tot 3 uur</b><br>De grootste van de drie, met bijna een uur bus heen en een uur terug. Blijf 5 meter van de rand.</p><ol class="steps"><li><b>09:15</b> bus 13X vanaf Old Steine, 10:12 in Exceat</li><li>Over de kliffen naar Birling Gap, koffie bij het café</li><li><b>13:55</b> bus 13X terug, 14:56 bij Old Steine. De volgende is er om 15:15 en is krap voor de sauna.</li></ol><p class="name">— Langs de kust</p><img class="mark" src="bomb-6.svg" alt=""></a></li>
-<li><a class="card walk" style="--c:#e63946" href="https://maps.apple.com/?q=Undercliff+Walk%2C+Brighton+Marina"><div class="block"><h3>3. Undercliff<br>Walk</h3></div>
+<li id="kaart-devils-dyke"><a class="card plan-card walk" style="--c:#b45309" href="#devils-dyke"><div class="block"><h3>1. Devil's<br>Dyke</h3></div>
+  <p>“Wandelen kan ook zelfs.” Het diepste droge dal van de South Downs, met uitzicht tot aan zee.</p><p class="facts"><b>Rondje van 4 tot 6 km · 1,5 tot 2 uur</b></p><p class="name">— Gevonden door Mariek</p><img class="mark" src="bomb-8.svg" alt=""></a></li>
+<li id="kaart-seven-sisters"><a class="card plan-card walk" style="--c:#0e7490" href="#seven-sisters"><div class="block"><h3>2. Seven<br>Sisters</h3></div>
+  <p>De witte kliffen. Van Exceat over de toppen naar Birling Gap.</p><p class="facts"><b>5,6 km · 2 tot 3 uur</b><br>De grootste van de drie, met bijna een uur bus heen en een uur terug. Blijf 5 meter van de rand.</p><p class="name">— Langs de kust</p><img class="mark" src="bomb-6.svg" alt=""></a></li>
+<li id="kaart-undercliff"><a class="card plan-card walk" style="--c:#e63946" href="#undercliff"><div class="block"><h3>3. Undercliff<br>Walk</h3></div>
   <p>Vlak pad tussen de krijtrotsen en de zee. De makkelijkste, en de enige waarvoor je niet vroeg op hoeft.</p><p class="facts"><b>Marina → Rottingdean · 45 tot 60 minuten</b><br>Terug met bus 13X, ongeveer 10 minuten, drie keer per uur. Niet bij storm: dan slaan de golven over het pad.</p><p class="name">— Ten oosten van de Marina</p><img class="mark" src="bomb-1.svg" alt=""></a></li>
-<li><a class="card" style="--c:#0e7490" href="https://maps.apple.com/?q=Beach+Box+Sauna&amp;address=285+Madeira+Drive,+Brighton+BN2+1EN"><div class="block"><h3>Beach Box<br>Sauna</h3></div>
+<li><a class="card" style="--c:#0e7490" href="https://www.google.com/maps/search/?api=1&amp;query=Beach+Box+Sauna&amp;address=285+Madeira+Drive,+Brighton+BN2+1EN"><div class="block"><h3>Beach Box<br>Sauna</h3></div>
   <p>Winter Solstice: Lange Sauna Nacht. Op het strand, net als de zon onder is.</p>
   <p class="facts"><b>16:00–18:45 · geboekt</b><br>Banjo Groyne, 285 Madeira Drive, achter de Volks Railway-werkplaats</p>
   <p class="facts"><b>Meenemen:</b> elk 2 handdoeken, zwemkleding, slippers voor de kiezels. Na 14:00 niets zwaars meer eten, wel genoeg water drinken.</p>
@@ -165,7 +179,7 @@ a.airbnb::after { content: "Open Airbnb"; }
 
 <section><h2>Maandag 21</h2><p class="sub">Niets gepland.</p>
 <ul class="row">
-<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Brighton+Railway+Station"><div class="block"><h3>Trein naar<br>Gatwick</h3></div>
+<li id="kaart-naar-gatwick"><a class="card plan-card" style="--c:#d94f00" href="#naar-gatwick"><div class="block"><h3>Trein naar<br>Gatwick</h3></div>
   <p>Nog een dag in de stad, en dan naar huis.</p><p class="facts"><b>Rond 16:30 · Brighton → Gatwick Airport</b><br>Ongeveer 30 minuten, daarna de gratis shuttle naar de North Terminal. De gate sluit om 19:35.</p><p class="facts"><b>Vóór 10:00 uitchecken</b><br>We moeten de tassen dus nog ergens kwijt.</p><p class="name">— Brighton Station</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
 </ul>
 <ul class="row">
@@ -177,5 +191,56 @@ a.airbnb::after { content: "Open Airbnb"; }
 </ul></section>
 
 </main>
+
+<article class="sheet" id="mariek" style="--c:#0e7490"><a class="close" href="#kaart-mariek">← Terug</a>
+<div class="head"><h2>Mariek naar<br>Schiphol</h2><p>Vrijdag 18 december</p></div>
+<ol class="plan">
+<li><span class="time">16:10</span><div><b>Lopen naar Diemen Zuid</b><p>Vanaf kantoor, een kwartier.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Station+Diemen+Zuid&amp;travelmode=walking">Open Google Maps</a></div></li>
+<li><span class="time">16:30</span><div><b>Sprinter naar Schiphol</b><p>Spoor 2, richting Leiden Centraal. Gemist? Dan die van 16:47.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Station+Diemen+Zuid&amp;destination=Schiphol+Airport+station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">16:46</span><div><b>Vertrekhal 3</b><p>De gate sluit om 18:25.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Schiphol+Departures+3">Open Google Maps</a></div></li>
+</ol></article>
+<article class="sheet" id="naar-brighton" style="--c:#d94f00"><a class="close" href="#kaart-naar-brighton">← Terug</a>
+<div class="head"><h2>Gatwick naar<br>Brighton</h2><p>Vrijdag 18 december</p></div>
+<ol class="plan">
+<li><span class="time">19:10</span><div><b>Landen op Gatwick</b><p>North Terminal. Paspoort bij de hand.</p></div></li>
+<li><span class="time"></span><div><b>Shuttle naar de South Terminal</b><p>Gratis, een paar minuten. Daar is het station.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+Station">Open Google Maps</a></div></li>
+<li><span class="time"></span><div><b>Trein naar Brighton</b><p>Rechtstreeks, ongeveer 30 minuten.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatwick+Airport+Station&amp;destination=Brighton+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">± 21:00</span><div><b>Lopen naar ons huisje</b><p>Het adres staat in de Airbnb-app.</p><a class="btn" href="https://www.airbnb.nl/trips">Open Airbnb</a></div></li>
+</ol></article>
+<article class="sheet" id="devils-dyke" style="--c:#b45309"><a class="close" href="#kaart-devils-dyke">← Terug</a>
+<div class="head"><h2>1. Devil's<br>Dyke</h2><p>Zondag 20 december</p></div>
+<ol class="plan">
+<li><span class="time">10:14</span><div><b>Bus 77 naar boven</b><p>Churchill Square, halte C3. Om 10:38 ben je er.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Churchill+Square%2C+Brighton&amp;destination=The+Devil%27s+Dyke+pub%2C+Brighton&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">10:40</span><div><b>Wandelen naar Saddlescombe en terug</b><p>4 km over de South Downs Way, ongeveer een uur. Langer mag ook.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=The+Devil%27s+Dyke+pub%2C+Brighton&amp;destination=The+Devil%27s+Dyke+pub%2C+Brighton&amp;waypoints=Saddlescombe+Farm&amp;travelmode=walking">Open Google Maps</a></div></li>
+<li><span class="time">12:15</span><div><b>Lunch in de pub</b><p>The Devil's Dyke, naast de bushalte.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Devil%27s+Dyke+pub%2C+Brighton">Open Google Maps</a></div></li>
+<li><span class="time">13:15</span><div><b>Bus 77 terug</b><p>De volgende gaat om 14:40 en is krap voor de sauna.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=The+Devil%27s+Dyke+pub%2C+Brighton&amp;destination=Churchill+Square%2C+Brighton&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">15:30</span><div><b>Lopen naar de sauna</b><p>Ongeveer een kwartier langs Madeira Drive. Om 16:00 begint het.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Beach+Box+Sauna%2C+285+Madeira+Drive%2C+Brighton&amp;travelmode=walking">Open Google Maps</a></div></li>
+</ol></article>
+<article class="sheet" id="seven-sisters" style="--c:#0e7490"><a class="close" href="#kaart-seven-sisters">← Terug</a>
+<div class="head"><h2>2. Seven<br>Sisters</h2><p>Zondag 20 december</p></div>
+<ol class="plan">
+<li><span class="time">09:21</span><div><b>Bus 13X naar Exceat</b><p>North Street, halte N2. Om 10:12 ben je er.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=North+Street%2C+Brighton&amp;destination=Seven+Sisters+Country+Park+Visitor+Centre%2C+Exceat&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">10:15</span><div><b>Over de kliffen naar Birling Gap</b><p>5,6 km, 2 tot 3 uur. Volg vanaf het bezoekerscentrum de bordjes South Downs Way en blijf ten oosten van de rivier. <b>Gebruik hier niet de wandelroute van Google:</b> die loopt langs de weg of naar de verkeerde oever. Blijf 5 meter van de rand.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Sisters+Cliffs">Open Google Maps</a></div></li>
+<li><span class="time">13:00</span><div><b>Koffie bij Birling Gap</b><p>Café van de National Trust, naast de bushalte.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Birling+Gap+National+Trust+cafe">Open Google Maps</a></div></li>
+<li><span class="time">13:55</span><div><b>Bus 13X terug</b><p>14:56 bij Old Steine. De volgende is er om 15:15 en is krap voor de sauna.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Birling+Gap&amp;destination=Old+Steine%2C+Brighton&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">15:30</span><div><b>Lopen naar de sauna</b><p>Ongeveer een kwartier langs Madeira Drive. Om 16:00 begint het.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Beach+Box+Sauna%2C+285+Madeira+Drive%2C+Brighton&amp;travelmode=walking">Open Google Maps</a></div></li>
+</ol></article>
+<article class="sheet" id="undercliff" style="--c:#e63946"><a class="close" href="#kaart-undercliff">← Terug</a>
+<div class="head"><h2>3. Undercliff<br>Walk</h2><p>Zondag 20 december, bijvoorbeeld zo</p></div>
+<ol class="plan">
+<li><span class="time">11:00</span><div><b>Van de pier naar de Marina</b><p>Een half uur langs het strand.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Palace+Pier&amp;destination=Brighton+Marina&amp;travelmode=walking">Open Google Maps</a></div></li>
+<li><span class="time">11:30</span><div><b>Undercliff Walk naar Rottingdean</b><p>3 km, 45 minuten, helemaal vlak. Niet bij storm.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Marina&amp;destination=White+Horse+Hotel%2C+Rottingdean&amp;waypoints=50.8100%2C-0.0850&amp;travelmode=walking">Open Google Maps</a></div></li>
+<li><span class="time">12:15</span><div><b>Lunch in Rottingdean</b><p>Dorpje aan zee.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=pubs+and+cafes+in+Rottingdean">Open Google Maps</a></div></li>
+<li><span class="time">13:43</span><div><b>Bus 13X terug</b><p>13:54 bij Old Steine. Daarna drie per uur.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=White+Horse+Hotel%2C+Rottingdean&amp;destination=Old+Steine%2C+Brighton&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">15:30</span><div><b>Lopen naar de sauna</b><p>Ongeveer een kwartier langs Madeira Drive. Om 16:00 begint het.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Beach+Box+Sauna%2C+285+Madeira+Drive%2C+Brighton&amp;travelmode=walking">Open Google Maps</a></div></li>
+</ol></article>
+<article class="sheet" id="naar-gatwick" style="--c:#d94f00"><a class="close" href="#kaart-naar-gatwick">← Terug</a>
+<div class="head"><h2>Brighton naar<br>Gatwick</h2><p>Maandag 21 december</p></div>
+<ol class="plan">
+<li><span class="time">10:00</span><div><b>Uitchecken</b><p>We moeten de tassen nog ergens kwijt.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=luggage+storage+Brighton">Open Google Maps</a></div></li>
+<li><span class="time">± 16:30</span><div><b>Trein naar Gatwick</b><p>Rechtstreeks, ongeveer 30 minuten.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Station&amp;destination=Gatwick+Airport+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time"></span><div><b>Shuttle naar de North Terminal</b><p>Gratis, een paar minuten.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+North+Terminal">Open Google Maps</a></div></li>
+<li><span class="time">19:35</span><div><b>Gate sluit</b><p>Vertrek om 20:05.</p></div></li>
+</ol></article>
 </body>
 </html>
