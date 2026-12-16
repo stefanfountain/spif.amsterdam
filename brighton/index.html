@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f3ea">
+<meta name="apple-mobile-web-app-title" content="Brighton">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<link rel="icon" href="bomb-1.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Brighton, 18–21 december</title>
+<style>
+@font-face { font-family: "Courier Prime"; src: url(CourierPrime-Regular.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(CourierPrime-Bold.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Anton; src: url(Anton-Regular.woff2); font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(DMSans-SemiBold.woff2); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #e9e2d3; -webkit-text-size-adjust: 100%; }
+/* Made for an iPhone; a wider screen gets the same column, centred. */
+body { max-width: 430px; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom));
+       font: 16px/1.35 "Courier Prime", "Courier New", monospace; color: #584e45; }
+.display, h1, h2, h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: #1a1440; }
+header { padding: 28px 20px 4px; }
+h1 { font-size: 68px; line-height: 1; }
+h2 { font-size: 30px; line-height: 1.1; padding: 34px 20px 0; }
+.sub { padding: 4px 20px 0; }
+.row { list-style: none; display: flex; gap: 12px; padding: 14px 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory;
+       scroll-padding: 0 20px; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.row > li { flex: 0 0 84%; scroll-snap-align: start; display: flex; }
+.row > li:only-child { flex-basis: 100%; }
+.card { position: relative; width: 100%; min-height: 470px; display: flex; flex-direction: column; background: #f7f3ea; color: inherit;
+        text-decoration: none; border: 1px solid #b9b2a4; padding: 16px 24px 48px; --c: #1d4ed8; }
+a.card:active { background: #fffdf7; }
+a.card:focus-visible { outline: 3px solid #1a1440; outline-offset: 2px; }
+.block { background: var(--c); aspect-ratio: 1; display: flex; align-items: flex-end; padding: 16px; margin: 0 -4px 18px; }
+.block h3 { color: #fff; font-size: 42px; line-height: 1.04; }
+.walk .block { aspect-ratio: 16/10; }
+.facts { margin-top: 10px; font-size: 14px; }
+.facts b, .name, .grid b { color: #1a1614; }
+.name { margin-top: 10px; font-weight: 700; }
+.steps { margin-top: 10px; padding-left: 20px; font-size: 14px; }
+.steps li { margin-top: 5px; }
+.mark { position: absolute; right: 22px; bottom: 14px; height: 24px; }
+.go { position: absolute; left: 24px; bottom: 16px; font: 600 12px/1.3 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1a1614; }
+.ticket { padding-top: 0; overflow: hidden; }
+.head { background: var(--c); margin: 0 -24px 24px; padding: 16px 24px; }
+.head h3 { color: #fff; font-size: 28px; line-height: 1.1; }
+.route { display: flex; align-items: center; justify-content: space-between; }
+.route .display { font-size: 56px; line-height: 1; }
+.plane { flex: 1; margin: 0 12px; border-top: 2px dashed #1a1440; position: relative; }
+.plane::after { content: ""; position: absolute; left: 50%; top: -7px; margin-left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #1a1440; }
+.cities { display: flex; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 22px 0; }
+.grid .wide { grid-column: 1 / -1; }
+.grid span { display: block; font: 600 11px/1.4 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.stub { position: relative; margin: auto -24px -24px; padding: 16px 24px 0; border-top: 2px dashed #8a8178; min-height: 92px; }
+.stub::before, .stub::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #e9e2d3; border: 1px solid #b9b2a4; }
+.stub::before { left: -11px; } .stub::after { right: -11px; }
+.stub .display { font-size: 22px; line-height: 1.1; }
+.stub p + p { font-size: 13px; margin-top: 3px; }
+</style>
+</head>
+<body>
+<header><h1>Brighton</h1><p>18–21 december 2026. Wij tweeën.</p></header>
+<main>
+
+<section><h2>Vrijdag 18</h2>
+<ul class="row">
+<li><div class="card ticket" style="--c:#1d4ed8"><div class="head"><h3>Boarding pass</h3></div>
+  <div class="route"><span class="display">AMS</span><span class="plane"></span><span class="display">LGW</span></div>
+  <div class="cities"><span>Amsterdam</span><span>London Gatwick</span></div>
+  <div class="grid"><div><span>Date</span><b>Fri 18 Dec</b></div><div><span>Flight</span><b>EJU8688</b></div><div><span>Departs</span><b>18:55</b></div><div><span>Arrives</span><b>19:10</b></div><div class="wide"><span>Passengers</span><b>Marieke &amp; Stefan</b></div></div>
+  <div class="stub"><p class="display">Brighton</p><p>Bag drop 16:25–17:55</p></div><img class="mark" src="bomb-5.svg" alt=""></div></li>
+<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Gatwick+Airport+Station"><div class="block"><h3>Trein naar<br>Brighton</h3></div>
+  <p>Van Gatwick rechtstreeks naar zee.</p><p class="facts"><b>Gatwick Airport → Brighton</b><br>Ongeveer 30 minuten. Het station zit in de South Terminal, wij landen op North: eerst de gratis shuttle.</p><p class="name">— Rond 21:00 in Brighton</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-0.svg" alt=""></a></li>
+</ul></section>
+
+<section><h2>Zaterdag 19</h2><p class="sub">In de stad, want er is een busstaking.</p>
+<ul class="row">
+<li><a class="card" style="--c:#15803d" href="https://maps.apple.com/?q=Royal+Pavilion+Brighton"><div class="block"><h3>Royal<br>Pavilion</h3></div>
+  <p>Het zeepaleis van George IV, nu met de wintertentoonstelling A Fairy Tale of Frost and Fire.</p><p class="facts"><b>Paleis · Pavilion Gardens</b><br>Openingstijden nog even checken</p><p class="name">— City centre</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-7.svg" alt=""></a></li>
+<li><a class="card" style="--c:#1d4ed8" href="https://maps.apple.com/?q=Brighton+Palace+Pier"><div class="block"><h3>The<br>Pier</h3></div>
+  <p>Brighton Palace Pier als het licht weggaat.</p><p class="facts"><b>Zonsondergang 15:55</b><br>Er zijn rond 15:30</p><p class="name">— Seafront</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-5.svg" alt=""></a></li>
+<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=The+Druid%27s+Head%2C+Brighton+Place%2C+Brighton"><div class="block"><h3>Ghost<br>Walk</h3></div>
+  <p>Spoken in The Lanes, verteld door een heer in Victoriaans kostuum. Idee van Mariek.</p><p class="facts"><b>19:30 · Druid's Head, Brighton Place</b><br>Ongeveer 75 minuten. £12 per persoon, cash of pin. Niet reserveren, gewoon komen.<br><b>Laatste avond van het jaar:</b> bel even vooraf, 01273 328297.</p><p class="name">— The Lanes</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-4.svg" alt=""></a></li>
+</ul></section>
+
+<section><h2>Winkelen</h2><p class="sub">Ook zaterdag. North Laine en The Lanes, alles op loopafstand.</p>
+<ul class="row">
+<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Jump+the+Gun%2C+36+Gardner+Street%2C+Brighton"><div class="block"><h3>Jump<br>the Gun</h3></div>
+  <p>Mod-style menswear and accessories. New 1960s-style clothing, made in the UK or Europe. Stefans favoriet.</p><p class="facts"><b>Mod menswear · 36 Gardner Street</b><br>Mon–Fri 10:30–17:30 · Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-0.svg" alt=""></a></li>
+<li><a class="card" style="--c:#e63946" href="https://maps.apple.com/?q=Snoopers+Paradise%2C+7%E2%80%938+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Snoopers<br>Paradise</h3></div>
+  <p>Indoor flea market with over 70 traders. Everything from teaspoons to top hats.</p><p class="facts"><b>Flea market · 7–8 Kensington Gardens</b><br>Mon–Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-1.svg" alt=""></a></li>
+<li><a class="card" style="--c:#c026d3" href="https://maps.apple.com/?q=Resident+Music%2C+27%E2%80%9328+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Resident<br>Music</h3></div>
+  <p>Independent record shop since 2004. Vinyl, CDs, music books and merch.</p><p class="facts"><b>Record shop · 27–28 Kensington Gardens</b><br>Every day 9:30–18</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-3.svg" alt=""></a></li>
+<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=Photomatic%2C+22+Gardner+Street%2C+Brighton"><div class="block"><h3>Photo-<br>matic</h3></div>
+  <p>Retro-style photobooth. Portraits in colour and black and white. Wij tweeën, vier foto's.</p><p class="facts"><b>Photobooth · 22 Gardner Street</b><br>Sun–Fri 12–17 · Sat 11–17</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-4.svg" alt=""></a></li>
+<li><a class="card" style="--c:#1d4ed8" href="https://maps.apple.com/?q=The+Fudge+Patch%2C+42+Bond+Street%2C+Brighton"><div class="block"><h3>The Fudge<br>Patch</h3></div>
+  <p>Handmade traditional slab fudge, made with hemp milk. Chocolate Orange, for a start.</p><p class="facts"><b>Fudge · 42 Bond Street</b><br>Opening hours not listed</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-5.svg" alt=""></a></li>
+<li><a class="card" style="--c:#0e7490" href="https://maps.apple.com/?q=Odd+Balls%2C+24+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Odd<br>Balls</h3></div>
+  <p>England's first juggling shop, since 1984. Juggling and circus equipment.</p><p class="facts"><b>Juggling shop · 24 Kensington Gardens</b><br>Mon–Fri 10–18 · Sat 9:30–18 · Sun 11–17</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-6.svg" alt=""></a></li>
+<li><a class="card" style="--c:#15803d" href="https://maps.apple.com/?q=Dead+Wax+Social%2C+18A+Bond+Street%2C+Brighton"><div class="block"><h3>Dead Wax<br>Social</h3></div>
+  <p>Vinyl, CDJs and live performances, built around vinyl culture and hi-fi sound.</p><p class="facts"><b>Vinyl bar · 18A Bond Street</b><br>Mon–Thu 16–02 · Fri–Sat 12–03 · Sun 12–02</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-7.svg" alt=""></a></li>
+<li><a class="card" style="--c:#b45309" href="https://maps.apple.com/?q=Munchies+Cat+Cafe%2C+19+Market+Street%2C+Brighton"><div class="block"><h3>Munchies<br>Cat Cafe</h3></div>
+  <p>A cat café with resident cats, coffee and treats. Also hosts craft workshops.</p><p class="facts"><b>Cat café &amp; bar · 19 Market Street</b><br>Mon–Fri 11–22:30 · Sat 10–22:30 · Sun 10–17</p><p class="name">— The Lanes</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-8.svg" alt=""></a></li>
+<li><a class="card" style="--c:#d94f00" href="https://maps.apple.com/?q=Kenny%27s+Rock+%26amp%3B+Soul+Cafe%2C+1a+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Kenny's Rock<br>&amp; Soul Cafe</h3></div>
+  <p>A café with food, music and a balcony overlooking Kensington Gardens.</p><p class="facts"><b>Café · 1a Kensington Gardens</b><br>Every day 9–16:30</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-0.svg" alt=""></a></li>
+<li><a class="card" style="--c:#e63946" href="https://maps.apple.com/?q=Two+Feathers%2C+11+Kensington+Gardens%2C+Brighton"><div class="block"><h3>Two<br>Feathers</h3></div>
+  <p>Genuine Native American goods: jewellery, Kachina dolls, books and clothing.</p><p class="facts"><b>Native American goods · 11 Kensington Gardens</b><br>Mon–Sat 10–18 · Sun 11–17</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-1.svg" alt=""></a></li>
+<li><a class="card" style="--c:#c026d3" href="https://maps.apple.com/?q=Pen+to+Paper%2C+4+Sydney+Street%2C+Brighton"><div class="block"><h3>Pen to<br>Paper</h3></div>
+  <p>Independent stationery shop. Pens, pencils, papers, ink, gifts and giftwrap.</p><p class="facts"><b>Stationery · 4 Sydney Street</b><br>Every day 10–18</p><p class="name">— North Laine</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-3.svg" alt=""></a></li>
+<li><a class="card" style="--c:#7b2cbf" href="https://maps.apple.com/?q=The+Lanes+Armoury%2C+26+Meeting+House+Lane%2C+Brighton"><div class="block"><h3>The Lanes<br>Armoury</h3></div>
+  <p>Arms, armour and militaria from pre-Christian times to today, and history books.</p><p class="facts"><b>Arms &amp; armour · 26 Meeting House Lane</b><br>Mon–Sat 10:30–17:15</p><p class="name">— The Lanes</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-4.svg" alt=""></a></li>
+</ul></section>
+
+<section><h2>Zondag 20</h2><p class="sub">Ochtend wandelen, om 16:00 de sauna in.</p>
+<ul class="row">
+<li><a class="card walk" style="--c:#b45309" href="https://maps.apple.com/?q=Devil%27s+Dyke%2C+Brighton"><div class="block"><h3>Devil's<br>Dyke</h3></div>
+  <p>“Wandelen kan ook zelfs.” Het diepste droge dal van de South Downs, met uitzicht tot aan zee.</p><p class="facts"><b>Rondje van 4 tot 6 km · 1,5 tot 2 uur</b></p><ol class="steps"><li><b>10:14</b> bus 77 vanaf Churchill Square, halte C3</li><li>Wandelen vanaf de pub bovenop</li><li>Lunch in de pub, vóór 14:00 klaar</li><li><b>13:15</b> bus 77 terug. De volgende gaat om 14:40 en is krap voor de sauna.</li></ol><p class="name">— Gevonden door Mariek</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-8.svg" alt=""></a></li>
+<li><a class="card" style="--c:#0e7490" href="https://maps.apple.com/?q=Beach+Box+Sauna&amp;address=285+Madeira+Drive,+Brighton+BN2+1EN"><div class="block"><h3>Beach Box<br>Sauna</h3></div>
+  <p>Winter Solstice: Lange Sauna Nacht. Op het strand, net als de zon onder is.</p>
+  <p class="facts"><b>16:00–18:45 · geboekt</b><br>Banjo Groyne, 285 Madeira Drive, achter de Volks Railway-werkplaats</p>
+  <p class="facts"><b>Mee:</b> elk 2 handdoeken, zwemkleding, slippers voor de kiezels. Na 14:00 niet meer zwaar eten, wel veel drinken.</p>
+  <p class="name">— Kemptown beach</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-6.svg" alt=""></a></li>
+</ul></section>
+
+<section><h2>Maandag 21</h2><p class="sub">Nog een hele dag, licht tot 15:55.</p>
+<ul class="row">
+<li><a class="card walk" style="--c:#0e7490" href="https://maps.apple.com/?q=Seven+Sisters+Country+Park%2C+Exceat"><div class="block"><h3>Seven<br>Sisters</h3></div>
+  <p>De witte kliffen. Van Exceat over de toppen naar Birling Gap, en dan landinwaarts naar East Dean.</p><p class="facts"><b>Ongeveer 8 km · 3 tot 4 uur</b><br>Uitchecken vóór 10:00, dus de tassen moeten ergens staan. Blijf 5 meter van de rand.</p><ol class="steps"><li><b>09:09</b> bus 12X vanaf Old Steine, 10:07 in Exceat</li><li>Over de kliffen naar Birling Gap, koffie bij het café</li><li>Door naar East Dean</li><li><b>14:30</b> bus 12X terug, 15:31 bij Old Steine</li><li>Rond 16:30 de trein naar Gatwick</li></ol><p class="name">— Langs de kust</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-6.svg" alt=""></a></li>
+<li><div class="card ticket" style="--c:#15803d"><div class="head"><h3>Boarding pass</h3></div>
+  <div class="route"><span class="display">LGW</span><span class="plane"></span><span class="display">AMS</span></div>
+  <div class="cities"><span>London Gatwick</span><span>Amsterdam</span></div>
+  <div class="grid"><div><span>Date</span><b>Mon 21 Dec</b></div><div><span>Flight</span><b>EJU8675</b></div><div><span>Departs</span><b>20:05</b></div><div><span>Arrives</span><b>22:20</b></div><div class="wide"><span>Passengers</span><b>Marieke &amp; Stefan</b></div></div>
+  <div class="stub"><p class="display">Amsterdam</p><p>Bag drop 17:35–19:05</p></div><img class="mark" src="bomb-7.svg" alt=""></div></li>
+</ul></section>
+
+<section><h2>Plan B</h2>
+<ul class="row">
+<li><a class="card walk" style="--c:#e63946" href="https://maps.apple.com/?q=Undercliff+Walk%2C+Brighton+Marina"><div class="block"><h3>Under&shy;cliff<br>Walk</h3></div>
+  <p>Vlak pad tussen de krijtrotsen en de zee. Voor als het weer of de bus tegenzit.</p><p class="facts"><b>Marina → Rottingdean · 45 tot 60 minuten</b><br>Terug met de bus, ongeveer 20 minuten. Niet bij storm: dan slaan de golven over het pad.</p><p class="name">— Ten oosten van de Marina</p><span class="go">Open in Kaarten</span><img class="mark" src="bomb-1.svg" alt=""></a></li>
+</ul></section>
+</main>
+</body>
+</html>
