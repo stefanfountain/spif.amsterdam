@@ -96,6 +96,9 @@ html:has(.sheet:target) { overflow: hidden; }
 .plan p { font-size: 14px; margin-top: 3px; }
 .time { font: 400 20px/1.15 Anton, Impact, sans-serif; color: #1a1440; }
 .btn { display: inline-block; margin-top: 10px; padding: 12px 14px; background: var(--c); color: #fff; text-decoration: none; font: 600 12px/1.3 "DM Sans", -apple-system, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.has-btn { position: relative; }
+.has-btn .card { padding-bottom: 112px; }
+.ticket-btn { position: absolute; left: 24px; bottom: 52px; --c: #d94f00; }
 </style>
 </head>
 <body>
@@ -114,8 +117,8 @@ html:has(.sheet:target) { overflow: hidden; }
   <div class="stub"><p class="display">Brighton</p><p>Barcodes: easyJet-app of Wallet</p></div><img class="mark" src="bomb-5.svg" alt=""></div></li>
 </ul>
 <ul class="row">
-<li id="kaart-naar-brighton"><a class="card plan-card" style="--c:#d94f00" href="#naar-brighton"><div class="block"><h3>Trein naar<br>Brighton</h3></div>
-  <p>In één keer van Gatwick naar zee.</p><p class="facts"><b>Gatwick Airport → Brighton</b><br>Ongeveer 30 minuten. Het station zit in de South Terminal, wij landen op North: eerst de gratis shuttle.</p><p class="name">— Rond 21:00 in Brighton</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
+<li class="has-btn" id="kaart-naar-brighton"><a class="card plan-card" style="--c:#d94f00" href="#naar-brighton"><div class="block"><h3>Trein naar<br>Brighton</h3></div>
+  <p>In één keer van Gatwick naar zee.</p><p class="facts"><b>Gatwick Airport → Brighton</b><br>Ongeveer 30 minuten. Het station zit in de South Terminal, wij landen op North: eerst de gratis shuttle.</p><p class="name">— Rond 21:00 in Brighton</p><img class="mark" src="bomb-0.svg" alt=""></a><a class="btn ticket-btn" href="https://www.thetrainline.com/train-times/gatwick-airport-to-brighton">Kaartje via Trainline</a></li>
 <li><a class="card airbnb" style="--c:#c026d3" href="https://www.airbnb.nl/trips"><div class="block"><h3>Ons<br>huisje</h3></div>
   <p>Midden in het centrum, met de zee om de hoek.</p><p class="facts"><b>Vrijdag inchecken na 16:00</b><br><b>Maandag uitchecken vóór 10:00</b><br>Het adres en hoe we aan de sleutel komen staan in de Airbnb-app.</p><p class="name">— Geboekt door Mariek</p><img class="mark" src="bomb-3.svg" alt=""></a></li>
 </ul></section>
@@ -182,8 +185,8 @@ html:has(.sheet:target) { overflow: hidden; }
 
 <section><h2>Maandag 21</h2><p class="sub">Niets gepland.</p>
 <ul class="row">
-<li id="kaart-naar-gatwick"><a class="card plan-card" style="--c:#d94f00" href="#naar-gatwick"><div class="block"><h3>Trein naar<br>Gatwick</h3></div>
-  <p>Nog een dag in de stad, en dan naar huis.</p><p class="facts"><b>Rond 16:30 · Brighton → Gatwick Airport</b><br>Ongeveer 30 minuten, daarna de gratis shuttle naar de North Terminal. De gate sluit om 19:35.</p><p class="facts"><b>Vóór 10:00 uitchecken</b><br>We moeten de tassen dus nog ergens kwijt.</p><p class="name">— Brighton Station</p><img class="mark" src="bomb-0.svg" alt=""></a></li>
+<li class="has-btn" id="kaart-naar-gatwick"><a class="card plan-card" style="--c:#d94f00" href="#naar-gatwick"><div class="block"><h3>Trein naar<br>Gatwick</h3></div>
+  <p>Nog een dag in de stad, en dan naar huis.</p><p class="facts"><b>Rond 16:30 · Brighton → Gatwick Airport</b><br>Ongeveer 30 minuten, daarna de gratis shuttle naar de North Terminal. De gate sluit om 19:35.</p><p class="facts"><b>Vóór 10:00 uitchecken</b><br>We moeten de tassen dus nog ergens kwijt.</p><p class="name">— Brighton Station</p><img class="mark" src="bomb-0.svg" alt=""></a><a class="btn ticket-btn" href="https://www.thetrainline.com/train-times/brighton-to-gatwick-airport">Kaartje via Trainline</a></li>
 </ul>
 <ul class="row">
 <li><div class="card ticket" style="--c:#15803d"><div class="head"><h3>Terugreis</h3></div>
@@ -200,7 +203,7 @@ html:has(.sheet:target) { overflow: hidden; }
 <ol class="plan">
 <li><span class="time">19:10</span><div><b>Landen op Gatwick</b><p>North Terminal. Paspoort bij de hand.</p></div></li>
 <li><span class="time"></span><div><b>Shuttle naar de South Terminal</b><p>Gratis, een paar minuten. Daar is het station.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+Station">Open Google Maps</a></div></li>
-<li><span class="time"></span><div><b>Trein naar Brighton</b><p>Rechtstreeks, ongeveer 30 minuten. Koop eerst een kaartje: contactloos inchecken werkt niet richting Brighton. Neem er een die in alle treinen geldig is.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatwick+Airport+Station&amp;destination=Brighton+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time"></span><div><b>Trein naar Brighton</b><p>Rechtstreeks, ongeveer 30 minuten. Koop eerst een kaartje: contactloos inchecken werkt niet richting Brighton. Neem er een die in alle treinen geldig is.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatwick+Airport+Station&amp;destination=Brighton+Station&amp;travelmode=transit">Open Google Maps</a> <a class="btn" href="https://www.thetrainline.com/train-times/gatwick-airport-to-brighton">Kaartje via Trainline</a></div></li>
 <li><span class="time">± 21:00</span><div><b>Lopen naar ons huisje</b><p>Het adres staat in de Airbnb-app.</p><a class="btn" href="https://www.airbnb.nl/trips">Open Airbnb</a></div></li>
 </ol></article>
 <article class="sheet" id="devils-dyke" style="--c:#b45309"><a class="close" href="#kaart-devils-dyke">← Terug</a>
@@ -234,7 +237,7 @@ html:has(.sheet:target) { overflow: hidden; }
 <div class="head"><h2>Brighton naar<br>Gatwick</h2><p>Maandag 21 december</p></div>
 <ol class="plan">
 <li><span class="time">10:00</span><div><b>Uitchecken</b><p>We moeten de tassen nog ergens kwijt.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=luggage+storage+Brighton">Open Google Maps</a></div></li>
-<li><span class="time">± 16:30</span><div><b>Trein naar Gatwick</b><p>Rechtstreeks, ongeveer 30 minuten. Ook hier eerst een kaartje kopen.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Station&amp;destination=Gatwick+Airport+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">± 16:30</span><div><b>Trein naar Gatwick</b><p>Rechtstreeks, ongeveer 30 minuten. Ook hier eerst een kaartje kopen.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Station&amp;destination=Gatwick+Airport+Station&amp;travelmode=transit">Open Google Maps</a> <a class="btn" href="https://www.thetrainline.com/train-times/brighton-to-gatwick-airport">Kaartje via Trainline</a></div></li>
 <li><span class="time"></span><div><b>Shuttle naar de North Terminal</b><p>Gratis, een paar minuten.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+North+Terminal">Open Google Maps</a></div></li>
 <li><span class="time">19:35</span><div><b>Gate sluit</b><p>Vertrek om 20:05.</p></div></li>
 </ol></article>
