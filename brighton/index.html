@@ -38,7 +38,7 @@ h2 { font-size: 30px; line-height: 1.1; padding: 34px 20px 0; }
 .row > li:only-child { flex-basis: 100%; }
 .card { position: relative; width: 100%; min-height: 470px; display: flex; flex-direction: column; background: #f7f3ea; color: inherit;
         text-decoration: none; border: 1px solid #b9b2a4; padding: 16px 24px 48px; }
-a.card:active, .mini:active { background: #fffdf7; }
+a.card:active { background: #fffdf7; }
 a:focus-visible { outline: 3px solid #1a1440; outline-offset: 2px; }
 .block { background: var(--c); aspect-ratio: 1; display: flex; align-items: flex-end; padding: 16px; margin: 0 -4px 18px; }
 .block h3 { color: #fff; font-size: 42px; line-height: 1.04; }
@@ -58,7 +58,10 @@ a.airbnb::after { content: "Open Airbnb"; }
 .legend li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; line-height: 23px; text-align: center; }
 .legend a { color: #1a1614; font-weight: 700; }
 .osm { position: absolute; left: 24px; bottom: 16px; font-size: 11px; }
-.mini { display: block; margin: 14px 20px 0; padding: 12px 16px; background: #f7f3ea; border: 1px solid #b9b2a4; border-left: 8px solid #0e7490; color: inherit; text-decoration: none; font-size: 13px; }
+.mini { display: block; margin: 14px 20px 0; padding: 12px 16px; background: #f7f3ea; border: 1px solid #b9b2a4; border-left: 8px solid #0e7490; font-size: 13px; }
+.mini > a { display: block; color: inherit; text-decoration: none; }
+.mini p { font-size: 14px; }
+.mini p a { display: inline-block; padding: 8px 4px; color: #1a1614; font-weight: 700; }
 .mini b { color: #1a1614; font-size: 14px; }
 .stops { display: flex; justify-content: space-between; margin: 8px 0; }
 .stops b { display: block; font: 400 24px/1.15 Anton, Impact, sans-serif; color: #1a1440; }
@@ -100,9 +103,9 @@ html:has(.sheet:target) { overflow: hidden; }
 <main>
 
 <section><h2>Vrijdag 18</h2>
-<a class="mini" id="kaart-mariek" href="#mariek"><b>Mariek: trein naar Schiphol</b>
-  <span class="stops"><span><b>16:10</b>Kantoor</span><span><b>16:30</b>Diemen Zuid</span><span><b>16:46</b>Schiphol</span></span>
-  <span>Kwartier lopen, dan spoor 2. Gemist? Dan die van 16:47.</span></a>
+<div class="mini"><a href="https://www.google.com/maps/dir/Station+Diemen+Zuid/Schiphol+Airport+station/data=!4m6!4m5!2m3!6e0!7e2!8j1797611040!3e3"><b>Mariek: trein naar Schiphol</b>
+  <span class="stops"><span><b>16:10</b>Kantoor</span><span><b>16:30</b>Diemen Zuid</span><span><b>16:46</b>Schiphol</span></span></a>
+  <p>Eerder: <a href="https://www.google.com/maps/dir/Station+Diemen+Zuid/Schiphol+Airport+station/data=!4m6!4m5!2m3!6e0!7e2!8j1797610260!3e3">16:17</a> · Later: <a href="https://www.google.com/maps/dir/Station+Diemen+Zuid/Schiphol+Airport+station/data=!4m6!4m5!2m3!6e0!7e2!8j1797612060!3e3">16:47</a></p></div>
 <ul class="row">
 <li><div class="card ticket" style="--c:#1d4ed8"><div class="head"><h3>Heenreis</h3></div>
   <div class="route"><span class="display">AMS</span><span class="plane"></span><span class="display">LGW</span></div>
@@ -192,19 +195,12 @@ html:has(.sheet:target) { overflow: hidden; }
 
 </main>
 
-<article class="sheet" id="mariek" style="--c:#0e7490"><a class="close" href="#kaart-mariek">← Terug</a>
-<div class="head"><h2>Mariek naar<br>Schiphol</h2><p>Vrijdag 18 december</p></div>
-<ol class="plan">
-<li><span class="time">16:10</span><div><b>Lopen naar Diemen Zuid</b><p>Vanaf kantoor, een kwartier.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Station+Diemen+Zuid&amp;travelmode=walking">Open Google Maps</a></div></li>
-<li><span class="time">16:30</span><div><b>Sprinter naar Schiphol</b><p>Spoor 2, richting Leiden Centraal. Gemist? Dan die van 16:47.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Station+Diemen+Zuid&amp;destination=Schiphol+Airport+station&amp;travelmode=transit">Open Google Maps</a></div></li>
-<li><span class="time">16:46</span><div><b>Vertrekhal 3</b><p>De gate sluit om 18:25.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Schiphol+Departures+3">Open Google Maps</a></div></li>
-</ol></article>
 <article class="sheet" id="naar-brighton" style="--c:#d94f00"><a class="close" href="#kaart-naar-brighton">← Terug</a>
 <div class="head"><h2>Gatwick naar<br>Brighton</h2><p>Vrijdag 18 december</p></div>
 <ol class="plan">
 <li><span class="time">19:10</span><div><b>Landen op Gatwick</b><p>North Terminal. Paspoort bij de hand.</p></div></li>
 <li><span class="time"></span><div><b>Shuttle naar de South Terminal</b><p>Gratis, een paar minuten. Daar is het station.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+Station">Open Google Maps</a></div></li>
-<li><span class="time"></span><div><b>Trein naar Brighton</b><p>Rechtstreeks, ongeveer 30 minuten.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatwick+Airport+Station&amp;destination=Brighton+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time"></span><div><b>Trein naar Brighton</b><p>Rechtstreeks, ongeveer 30 minuten. Koop eerst een kaartje: contactloos inchecken werkt niet richting Brighton. Neem er een die in alle treinen geldig is.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatwick+Airport+Station&amp;destination=Brighton+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
 <li><span class="time">± 21:00</span><div><b>Lopen naar ons huisje</b><p>Het adres staat in de Airbnb-app.</p><a class="btn" href="https://www.airbnb.nl/trips">Open Airbnb</a></div></li>
 </ol></article>
 <article class="sheet" id="devils-dyke" style="--c:#b45309"><a class="close" href="#kaart-devils-dyke">← Terug</a>
@@ -238,7 +234,7 @@ html:has(.sheet:target) { overflow: hidden; }
 <div class="head"><h2>Brighton naar<br>Gatwick</h2><p>Maandag 21 december</p></div>
 <ol class="plan">
 <li><span class="time">10:00</span><div><b>Uitchecken</b><p>We moeten de tassen nog ergens kwijt.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=luggage+storage+Brighton">Open Google Maps</a></div></li>
-<li><span class="time">± 16:30</span><div><b>Trein naar Gatwick</b><p>Rechtstreeks, ongeveer 30 minuten.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Station&amp;destination=Gatwick+Airport+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
+<li><span class="time">± 16:30</span><div><b>Trein naar Gatwick</b><p>Rechtstreeks, ongeveer 30 minuten. Ook hier eerst een kaartje kopen.</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Brighton+Station&amp;destination=Gatwick+Airport+Station&amp;travelmode=transit">Open Google Maps</a></div></li>
 <li><span class="time"></span><div><b>Shuttle naar de North Terminal</b><p>Gratis, een paar minuten.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gatwick+Airport+North+Terminal">Open Google Maps</a></div></li>
 <li><span class="time">19:35</span><div><b>Gate sluit</b><p>Vertrek om 20:05.</p></div></li>
 </ol></article>
